@@ -4,3 +4,8 @@ dist/
 !.env.example
 public/source.zip
 .DS_Store
+
+# Local quality reports (CI stores them as temporary artifacts)
+playwright-report/
+test-results/
+.lighthouseci/

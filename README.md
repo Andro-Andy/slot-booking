@@ -82,3 +82,42 @@ supabase/
 Демонстрационные записи, услуги и суммы вымышлены. Нет реальных клиентов, отзывов или заявленных коммерческих результатов.
 
 Шаблон CI находится в `scripts/examples/ci.yml`; при желании владелец может перенести его в `.github/workflows/ci.yml`. Автоматические платные сервисы не подключены.
+
+## Автоматические проверки
+
+Workflow **Quality checks** запускается при каждом PR и push в `main`:
+`npm ci`, Vitest, production build, Playwright (Chromium, desktop и мобильный viewport)
+и Lighthouse CI, а также SQL-проверки Supabase в PGlite. Проверки не используют API-ключи или реальную базу. Playwright
+использует новый контекст браузера для каждого сценария. Lighthouse проверяет
+статическую production-сборку: accessibility ≥ 90/100 — обязательный порог;
+performance ≥ 75/100 — предупреждение, поскольку измерение меняется от нагрузки.
+Отчёты Playwright и Lighthouse сохраняются в артефактах GitHub Actions на 7 дней.
+
+Локальный запуск (после установки зависимостей):
+
+```sh
+npm test
+npm run test:db
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run audit:lighthouse
+```
+
+Эти автоматические проверки не заменяют ручное UX-тестирование, проверку
+реального Supabase и аудит доступности человеком.
+
+### Проверенный результат (2 января 2027)
+
+- Vitest: 18/18; production build: успешно.
+- SQL (PGlite): 5 групп проверок прошли, в том числе повтор миграции, RLS,
+  авторизация RPC, защита от двойной записи и атомарный перенос.
+- Playwright: 4/4 (desktop и мобильный Chromium), включая запись, перенос,
+  отмену, изоляцию демо-профилей и управление услугами мастера.
+- Lighthouse: 3 локальных мобильных измерения; медиана Performance 80,
+  Accessibility 100, Best Practices 100, SEO 91. Добавлен семантический
+  landmark main, результат accessibility повышен с 98 до 100.
+  LCP: медиана 1,1 с; performance 74–95, лабораторная оценка зависит от нагрузки.
+- [История запусков CI и отчёты](https://github.com/Andro-Andy/slot-booking/actions).
+
+Реальный Supabase и пользовательские данные не использовались.
