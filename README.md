@@ -82,3 +82,27 @@ supabase/
 Демонстрационные записи, услуги и суммы вымышлены. Нет реальных клиентов, отзывов или заявленных коммерческих результатов.
 
 Шаблон CI находится в `scripts/examples/ci.yml`; при желании владелец может перенести его в `.github/workflows/ci.yml`. Автоматические платные сервисы не подключены.
+
+## Автоматические проверки
+
+Workflow **Quality checks** запускается при каждом PR и push в `main`:
+`npm ci`, Vitest, production build, Playwright (Chromium, desktop и мобильный viewport)
+и Lighthouse CI, а также SQL-проверки Supabase в PGlite. Проверки не используют API-ключи или реальную базу. Playwright
+использует новый контекст браузера для каждого сценария. Lighthouse проверяет
+статическую production-сборку: accessibility ≥ 90/100 — обязательный порог;
+performance ≥ 75/100 — предупреждение, поскольку измерение меняется от нагрузки.
+Отчёты Playwright и Lighthouse сохраняются в артефактах GitHub Actions на 7 дней.
+
+Локальный запуск (после установки зависимостей):
+
+```sh
+npm test
+npm run test:db
+npm run build
+npx playwright install chromium
+npm run test:e2e
+npm run audit:lighthouse
+```
+
+Эти автоматические проверки не заменяют ручное UX-тестирование, проверку
+реального Supabase и аудит доступности человеком.
