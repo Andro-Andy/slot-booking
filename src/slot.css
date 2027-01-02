@@ -13,6 +13,7 @@ button {cursor:pointer}
 button:disabled {cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:3px solid #7576e9;outline-offset:3px}
 .slot-app {color:var(--slot-ink); background:var(--slot-bg); min-height:100vh; display:flex; flex-direction:column; width:100%; min-width:0}
+.slot-body {display:flex;flex-direction:column;flex:1;min-width:0}
 .slot-app h1,.slot-app h2,.slot-app h3,.slot-app p,.slot-app ul {margin:0}
 .slot-app p {color:var(--slot-muted); line-height:1.55; overflow-wrap:anywhere}
 .slot-app h1 {font-size:clamp(30px,5vw,43px); letter-spacing:-.043em; line-height:1.1; font-weight:800; margin:6px 0}
@@ -62,8 +63,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {o
 .slot-app .slot-error {background:var(--slot-danger-bg);color:var(--slot-danger);border:1px solid #f0c4ce}
 .slot-app .slot-progress {font-size:13px;color:var(--slot-primary)}
 .slot-panel {display:grid;align-content:start;gap:18px;background:var(--slot-panel);border:1px solid var(--slot-line);padding:22px;border-radius:13px;min-width:0}
-.slot-app>.slot-panel {width:min(640px,calc(100% - 48px));margin:24px auto}
-.slot-app>.slot-error {width:min(1300px,calc(100% - 48px));margin:16px auto}
+.slot-body>.slot-panel {width:min(640px,calc(100% - 48px));margin:24px auto}
+.slot-body>.slot-error {width:min(1300px,calc(100% - 48px));margin:16px auto}
 .slot-booking form,.slot-form {display:grid;gap:15px;min-width:0}
 .slot-step {display:flex;align-items:center;gap:10px}
 .slot-step>span {font-size:12px;font-weight:800;color:#4547b6;background:var(--slot-primary-soft);padding:7px 9px;border-radius:7px}
@@ -156,7 +157,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {o
   .slot-header>div:first-child {gap:9px}
   .slot-header-actions {margin-left:auto}
   .slot-header small {display:none}
-  .slot-demo,.slot-content,.slot-footer,.slot-app>.slot-panel,.slot-app>.slot-error {width:calc(100% - 24px)}
+  .slot-demo,.slot-content,.slot-footer,.slot-body>.slot-panel,.slot-body>.slot-error {width:calc(100% - 24px)}
   .slot-demo {padding:12px; margin-top:12px}
   .slot-demo>div:first-child {flex-basis:100%;min-width:0}
   .slot-demo .slot-actions {gap:6px}

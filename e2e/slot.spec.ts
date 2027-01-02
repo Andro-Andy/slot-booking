@@ -4,6 +4,7 @@ test('client can book, reschedule and cancel without affecting other profiles', 
   // Freeze only Date; actual Playwright timers remain active. Fresh context uses demo data.
   await page.clock.setFixedTime(new Date('2027-01-02T07:00:00Z'));
   await page.goto('/');
+  await expect(page.getByRole('main')).toHaveCount(1);
   await expect(page.getByText('Безопасное демо')).toBeVisible();
   await page.getByRole('radio',{name:/Классический маникюр/}).check();
   const free=page.locator('.slot-times button');

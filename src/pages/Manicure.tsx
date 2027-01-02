@@ -350,8 +350,10 @@ export default function Manicure(){
   const [mode,setMode]=useState<'demo'|'live'>(()=>new URLSearchParams(location.search).has('code')?'live':'demo');
   const configured=!!getLiveConfig();
   return <div className="slot-app"><header className="slot-header"><div><span className="slot-brand">Slot<i>.</i></span><small>ОНЛАЙН-ЗАПИСЬ</small></div><div className="slot-header-actions" aria-label="Режим работы"><Button variant={mode==='demo'?'primary':'secondary'} aria-pressed={mode==='demo'} onClick={()=>setMode('demo')}>Демо</Button><Button variant={mode==='live'?'primary':'secondary'} aria-pressed={mode==='live'} onClick={()=>setMode('live')}>Реальный кабинет</Button></div></header>
+    <main className="slot-body">
     {!configured&&mode==='demo'&&<p className="slot-hint slot-modehint">Демо работает без аккаунта. Реальный кабинет требует настройки Supabase.</p>}
     {mode==='demo'?<DemoMode/>:<LiveMode/>}
+    </main>
     <footer className="slot-footer"><span>Slot · сервис для частного мастера</span><span>Все даты и время — МСК</span></footer>
   </div>;
 }
